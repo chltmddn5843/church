@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react"
 import { createGalleryAlbum, deleteGalleryAlbum } from "@/app/actions/gallery"
+import { CompressedFileInput } from "@/components/admin/compressed-file-input"
 import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button"
 import { SubmitButton } from "@/components/admin/submit-button"
 import { Button } from "@/components/ui/button"
@@ -60,7 +61,7 @@ export default async function AdminGalleryPage({
         </label>
         <label className="grid gap-2 text-sm font-medium md:col-span-2">
           사진 <span className="font-normal text-muted-foreground">여러 장 선택 가능 · 선택한 순서대로 표시 · JPG, PNG, WEBP, GIF · 장당 20MB, 합계 100MB 이하</span>
-          <input name="images" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" required className="border border-border p-3" />
+          <CompressedFileInput name="images" multiple accept="image/jpeg,image/png,image/webp,image/gif" required className="border border-border p-3" />
         </label>
         <label className="grid gap-2 text-sm font-medium md:col-span-2">
           설명 <span className="font-normal text-muted-foreground">선택</span>

@@ -1,6 +1,7 @@
 import { FileText, Pin, Save } from "lucide-react"
 import { createPost, deletePost, updatePost } from "@/app/actions/posts"
 import { BoardPasswordPanel } from "@/components/admin/board-password-panel"
+import { CompressedFileInput } from "@/components/admin/compressed-file-input"
 import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button"
 import { SubmitButton } from "@/components/admin/submit-button"
 import { Pagination } from "@/components/pagination"
@@ -64,7 +65,7 @@ export default async function AdminPostsPage({
           />
           <label className="grid gap-2 text-sm font-medium text-foreground md:col-span-2">
             첨부파일 <span className="font-normal text-muted-foreground">이미지, PDF, MP3, M4A / 파일당 20MB</span>
-            <input name="files" type="file" multiple accept="image/*,application/pdf,audio/mpeg,audio/mp4,text/html,.html,.htm" className="rounded-md border border-border p-3" />
+            <CompressedFileInput name="files" multiple accept="image/*,application/pdf,audio/mpeg,audio/mp4,text/html,.html,.htm" className="rounded-md border border-border p-3" />
           </label>
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
