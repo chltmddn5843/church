@@ -19,13 +19,12 @@ const staff = [
   { name: church.pastor, role: "담임목사", image: "/images/wd-pastor.jpg" },
   { name: "나정주", role: "부목사", image: "/images/staff/na-jeongju.png" },
   { name: "신요섭", role: "부목사", image: "/images/staff/shin-yoseop.png" },
-  { name: "허철", role: "부목사", image: "/images/staff/heo-cheol.jpg" },
-  { name: "오보배", role: "전도사", image: "/images/staff/oh-bobae.jpg" },
+  { name: "김경우", role: "부목사", image: "/images/staff/kim-gyeongwoo.png" },
+  { name: "송명근", role: "부목사", image: "/images/staff/song-myeonggeun.png" },
   { name: "고강건", role: "전도사", image: "/images/staff/go-ganggeon.png" },
   { name: "이경은", role: "전도사", image: "/images/staff/lee-gyeongeun.jpg" },
   { name: "박찬양", role: "전도사", image: "/images/staff/park-chanyang.png" },
   { name: "조은경", role: "교육간사", image: "/images/staff/jo-eungyeong.jpg" },
-  { name: "김미경", role: "목회행정간사", image: "/images/staff/kim-migyeong.jpg" },
 ]
 
 // 지도 좌표: 핀(lon, lat), 설명 박스 중심(lx, ly). 지도는 경도 -180~180, 위도 75~-50 정방형 투영.
