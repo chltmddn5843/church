@@ -28,9 +28,10 @@ const nextConfig = {
       ? "'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://challenges.cloudflare.com"
       : "'self' 'unsafe-inline' https://unpkg.com https://challenges.cloudflare.com https://static.cloudflareinsights.com"
     return [{
-      source: "/(.*)",
+      // /api/uploads sets its own CSP and frame headers (uploaded HTML 주보 must be framable and sandboxed).
+      source: "/:path((?!api/uploads/).*)",
       headers: [
-        { key: "Content-Security-Policy", value: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://img.youtube.com; font-src 'self' data:; frame-src https://www.youtube.com https://www.openstreetmap.org https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com` },
+        { key: "Content-Security-Policy", value: `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://img.youtube.com; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.openstreetmap.org https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com` },
         { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },

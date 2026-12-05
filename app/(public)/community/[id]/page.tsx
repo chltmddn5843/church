@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getAdjacentPosts, getPost, incrementPostView } from "@/lib/queries"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Calendar, ChevronDown, ChevronUp, Download, List, User } from "lucide-react"
+import { ArrowLeft, Calendar, ChevronDown, ChevronUp, Download, ExternalLink, List, User } from "lucide-react"
 import { BoardUnlockForm } from "@/components/board-unlock-form"
 import { after } from "next/server"
 import { BulletinViewer } from "@/components/bulletin-viewer"
@@ -37,12 +37,13 @@ export default async function PostDetailPage({
   const isBulletin = post.category === "주보"
   // 새가족반 lives in the 제자훈련 page's 수료자 사진 section, not in the community board list.
   const listHref = post.category === "새가족반" ? "/discipleship#graduates" : `/community?category=${encodeURIComponent(post.category)}`
+  const bulletinHtml = isBulletin ? post.attachments.find((file) => file.contentType === "text/html") : undefined
   const bulletinPdf = post.attachments.find((file) => file.contentType === "application/pdf")
   const images = bulletinPdf ? [] : post.attachments.filter((file) => file.contentType.startsWith("image/"))
   // 주보 pages through its images in a viewer; every other board shows them in the post body (e.g. notice posters).
   const bulletinImages = isBulletin ? images : []
   const inlineImages = isBulletin ? [] : images
-  const usedIds = new Set([bulletinPdf?.id, ...images.map((file) => file.id)].filter((id): id is number => id !== undefined))
+  const usedIds = new Set([bulletinHtml?.id, bulletinPdf?.id, ...images.map((file) => file.id)].filter((id): id is number => id !== undefined))
   const otherAttachments = post.attachments.filter((file) => !usedIds.has(file.id))
 
   return (
@@ -80,6 +81,17 @@ export default async function PostDetailPage({
               // eslint-disable-next-line @next/next/no-img-element -- R2 files of unknown size; resized by Cloudflare
               <img key={file.id} src={post.protectedBoard ? file.url : cloudflareLoader({ src: file.url, width: 1600 })} alt={file.name.replace(/\.[^.]+$/, "")} loading="lazy" className="mx-auto h-auto w-full max-w-3xl border border-border" />
             ))}
+          </div>
+        )}
+        {bulletinHtml && (
+          <div className="mt-8">
+            <div className="mb-2 flex justify-end">
+              <a href={bulletinHtml.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                <ExternalLink className="size-4" />새 창에서 보기
+              </a>
+            </div>
+            {/* sandbox without allow-same-origin: the file's scripts run but can't touch this site (route.ts also sends a CSP sandbox). */}
+            <iframe src={bulletinHtml.url} title={post.title} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="h-[85vh] w-full border border-border bg-white shadow-sm" />
           </div>
         )}
         {(bulletinPdf || bulletinImages.length > 0) && (

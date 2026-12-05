@@ -37,5 +37,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
   headers.set("etag", object.httpEtag)
   headers.set("cache-control", cacheControl)
   headers.set("x-content-type-options", "nosniff")
+  if (object.httpMetadata?.contentType === "text/html") {
+    // Uploaded HTML (주보) runs its own inline scripts, so it gets an opaque origin via CSP sandbox:
+    // no access to this site's cookies, storage or DOM, even when opened directly. Framable only by our own pages.
+    headers.set("content-security-policy", "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'unsafe-inline'; img-src data: https:; connect-src https://cloudflareinsights.com; frame-ancestors 'self'")
+    headers.set("x-frame-options", "SAMEORIGIN")
+  } else {
+    headers.set("content-security-policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'")
+    headers.set("x-frame-options", "DENY")
+  }
   return new NextResponse(object.body, { headers })
 }
