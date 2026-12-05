@@ -106,14 +106,15 @@ export async function getPostThumbnails(postIds: number[]) {
 export async function getLatestBulletin() {
   const [post] = await getPosts("주보", 1)
   if (!post) return null
-  if (post.locked) return { id: post.id, title: post.title, createdAt: post.createdAt, pdf: null, images: [], locked: true }
+  if (post.locked) return { id: post.id, title: post.title, createdAt: post.createdAt, html: null, pdf: null, images: [], locked: true }
   const files = await getDb()
     .select({ url: attachments.url, name: attachments.name, contentType: attachments.contentType })
     .from(attachments)
     .where(eq(attachments.postId, post.id))
+  const html = files.find((f) => f.contentType === "text/html") ?? null
   const pdf = files.find((f) => f.contentType === "application/pdf") ?? null
   const images = pdf ? [] : files.filter((f) => f.contentType.startsWith("image/"))
-  return { id: post.id, title: post.title, createdAt: post.createdAt, pdf, images, locked: false }
+  return { id: post.id, title: post.title, createdAt: post.createdAt, html, pdf, images, locked: false }
 }
 
 export async function getPost(id: number) {

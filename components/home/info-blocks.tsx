@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 type Bulletin = {
   id: number
   title: string
+  html: { url: string; name: string } | null
   pdf: { url: string; name: string } | null
   images: { url: string; name: string }[]
   locked: boolean
@@ -33,7 +34,7 @@ const labelClass = "break-keep text-sm font-semibold md:text-base"
 
 export function InfoBlocks({ bulletin }: { bulletin: Bulletin }) {
   const [open, setOpen] = useState(false)
-  const hasBulletin = bulletin && (bulletin.pdf || bulletin.images.length > 0)
+  const hasBulletin = bulletin && !bulletin.html && (bulletin.pdf || bulletin.images.length > 0)
 
   return (
     <nav aria-label="바로가기" className="relative z-10 mx-auto -mt-20 max-w-6xl px-4 md:-mt-24 lg:max-w-[1360px] lg:px-6">
@@ -55,7 +56,24 @@ export function InfoBlocks({ bulletin }: { bulletin: Bulletin }) {
       </ul>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        {hasBulletin ? (
+        {bulletin?.html ? (
+          // HTML 주보: its own mobile layout, shown full screen in a sandboxed frame (see app/api/uploads/[...key]/route.ts).
+          <DialogContent
+            showCloseButton={false}
+            className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none p-0 ring-0 sm:max-w-none"
+          >
+            <div className="flex items-center gap-2 border-b border-border bg-background px-3 py-2">
+              <DialogTitle className="min-w-0 flex-1 truncate text-sm font-semibold">{bulletin.title}</DialogTitle>
+              <Link href="/community?category=주보" onClick={() => setOpen(false)} aria-label="지난 주보 전체 보기" className={toolbarButtonClass}>
+                <List className="size-4" aria-hidden /> <span className="hidden sm:inline">지난 주보</span>
+              </Link>
+              <DialogClose aria-label="닫기" className={cn(toolbarButtonClass, "sm:w-9 sm:px-0")}>
+                <X className="size-5" aria-hidden />
+              </DialogClose>
+            </div>
+            <iframe src={bulletin.html.url} title={bulletin.title} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="min-h-0 w-full flex-1 bg-white" />
+          </DialogContent>
+        ) : hasBulletin ? (
           // Full screen so the bulletin gets every pixel; the viewer's own toolbar doubles as the dialog header.
           <DialogContent
             showCloseButton={false}
