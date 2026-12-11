@@ -24,7 +24,7 @@ const staff = [
   { name: "고강건", role: "전도사", image: "/images/staff/go-ganggeon.png" },
   { name: "이경은", role: "전도사", image: "/images/staff/lee-gyeongeun.jpg" },
   { name: "박찬양", role: "전도사", image: "/images/staff/park-chanyang.png" },
-  { name: "조은경", role: "교육간사", image: "/images/staff/jo-eungyeong.jpg" },
+  // { name: "조은경", role: "교육간사", image: "/images/staff/jo-eungyeong.jpg" }, // 사역 재개 시 다시 표시
 ]
 
 // 지도 좌표: 핀(lon, lat), 설명 박스 중심(lx, ly). 지도는 경도 -180~180, 위도 75~-50 정방형 투영.
@@ -221,7 +221,7 @@ export default async function AboutPage() {
       {/* 섬기는 사람들 */}
       <section id="staff" className="scroll-mt-24 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:max-w-[1360px] lg:px-6">
-          <SectionHeading eyebrow="Staff" title="섬기는 사람들" description="원당교회를 섬기는 교역자를 소개합니다." />
+          <SectionHeading eyebrow="Staff" title="섬기는 사람들" description="원당교회를 섬기는 사역자를 소개합니다." />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {staff.map((p) => (
               <div key={p.name} className="text-center">
