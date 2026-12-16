@@ -461,7 +461,7 @@ export function CampusGuide() {
               </div>
             </div>
           )}
-          <p className="mt-6 text-sm text-muted-foreground">3D 모형은 사진을 바탕으로 만들어 실제 크기나 주차 구획과 조금 다를 수 있어요.</p>
+          <p className="mt-6 text-balance break-keep text-sm text-muted-foreground">3D 모형은 사진을 바탕으로 만들어 실제 크기나 주차 구획과 조금 다를 수 있어요.</p>
         </div>
       </section>
     </>

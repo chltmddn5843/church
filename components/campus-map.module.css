@@ -11,8 +11,8 @@
 .marker[aria-pressed=true]::before,.marker[aria-pressed=true]::after{border-top-color:var(--primary)}
 .tools{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:6}
 .tools button{display:grid;place-items:center;background:white;border:1px solid #bdcbd4;min-width:44px;min-height:44px;padding:0 10px;font-size:14px;cursor:pointer}
-.note{position:absolute;top:12px;left:12px;right:12px;color:#546c7b;font-size:12px;line-height:1.6;pointer-events:none}
-.status{position:absolute;top:45%;left:20px;right:20px;text-align:center;color:#546c7b}
+.note{position:absolute;top:12px;left:12px;right:12px;color:#546c7b;font-size:12px;line-height:1.6;word-break:keep-all;text-wrap:balance;pointer-events:none}
+.status{position:absolute;top:45%;left:20px;right:20px;text-align:center;color:#546c7b;word-break:keep-all;text-wrap:balance}
 .map button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .map button:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){.marker{font-size:12px;padding:5px 8px;min-height:32px}.note{font-size:11px}}

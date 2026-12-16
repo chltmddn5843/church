@@ -247,7 +247,7 @@ export default async function CommunityPage({
                     <col className="w-32" />
                     <col />
                     <col className="w-28" />
-                    <col className="w-28" />
+                    <col className="w-32" />
                     <col className="w-20" />
                   </colgroup>
                   <thead>
@@ -286,7 +286,7 @@ export default async function CommunityPage({
                               </span>
                             </td>
                             <td className="truncate px-4 py-3 text-center text-muted-foreground">{post.authorName}</td>
-                            <td className="px-4 py-3 text-center text-muted-foreground">{new Date(post.createdAt).toLocaleDateString("ko-KR")}</td>
+                            <td className="px-4 py-3 whitespace-nowrap text-center tabular-nums text-muted-foreground">{new Date(post.createdAt).toLocaleDateString("ko-KR")}</td>
                             <td className="px-4 py-3 text-center text-muted-foreground">{post.id > 0 ? post.views.toLocaleString("ko-KR") : "-"}</td>
                           </tr>
                         )
